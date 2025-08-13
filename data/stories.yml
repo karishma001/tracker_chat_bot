@@ -1,0 +1,42 @@
+version: "3.1"
+
+stories:
+
+- story: greet and track order
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: track_order
+  - action: utter_ask_order_id
+  - intent: provide_order_id
+    entities:
+    - order_id: "ORD123"
+  - action: action_track_order
+  - action: action_reset_order_slot
+
+- story: direct order tracking
+  steps:
+  - intent: track_order
+  - action: utter_ask_order_id
+  - intent: provide_order_id
+    entities:
+    - order_id: "ORD456"
+  - action: action_track_order
+  - action: action_reset_order_slot
+
+- story: greet and goodbye
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: order tracking with order id in same message
+  steps:
+  - intent: track_order
+  - action: utter_ask_order_id
+  - intent: provide_order_id
+  - action: action_track_order
+  - action: action_reset_order_slot
+  - intent: goodbye
+  - action: utter_goodbye

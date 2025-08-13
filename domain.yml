@@ -1,0 +1,44 @@
+version: "3.1"
+
+intents:
+  - greet
+  - track_order
+  - provide_order_id
+  - goodbye
+  - affirm
+  - deny
+
+entities:
+  - order_id
+
+slots:
+  order_id:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: order_id
+
+responses:
+  utter_greet:
+    - text: "Hii, how can I help you?"
+
+  utter_ask_order_id:
+    - text: "Enter your order id"
+
+  utter_goodbye:
+    - text: "Bye! Have a great day!"
+
+  utter_iamabot:
+    - text: "I am a bot, powered by Rasa."
+
+  utter_please_rephrase:
+    - text: "I'm sorry, I didn't quite understand that. Could you rephrase?"
+
+actions:
+  - action_track_order
+  - action_reset_order_slot
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

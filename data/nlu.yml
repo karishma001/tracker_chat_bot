@@ -1,0 +1,87 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+
+- intent: affirm
+  examples: |
+    - yes
+    - y
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+
+- intent: deny
+  examples: |
+    - no
+    - n
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+
+- intent: track_order
+  examples: |
+    - track my order
+    - I want to track my order
+    - where is my order
+    - check my order status
+    - order tracking
+    - track order
+    - find my order
+    - order status
+    - check order
+    - I need to track an order
+
+- intent: provide_order_id
+  examples: |
+    - [ORD123](order_id)
+    - [ORD456](order_id)
+    - [ORD789](order_id)
+    - [ORDER001](order_id)
+    - [ORDER002](order_id)
+    - [12345](order_id)
+    - [67890](order_id)
+    - my order id is [ORD123](order_id)
+    - the order id is [ORD456](order_id)
+    - it's [ORD789](order_id)
+    - [ABC123](order_id)
+    - [XYZ789](order_id)
+    - order [ORD111](order_id)
+    - [TEST001](order_id)
+    - [SAMPLE123](order_id)
+
+- regex: order_id
+  examples: |
+    - [A-Z]{3}\d{3}
+    - ORDER\d{3}
+    - \d{5}
+    - [A-Z]{2,4}\d{2,4}
